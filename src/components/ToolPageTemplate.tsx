@@ -9,6 +9,7 @@ import { getRelatedTools } from "@/lib/tools-data";
 import { SITE_URL, NETWORK_TOOLS } from "@/lib/site";
 import Breadcrumbs from "./layout/Breadcrumbs";
 import AdSlot from "./AdSlot";
+import PopunderAd from "./ads/PopunderAd";
 import JsonLd from "./analytics/JsonLd";
 import ToolTracker from "./analytics/ToolTracker";
 
@@ -47,6 +48,7 @@ export default function ToolPageTemplate({ tool, Component, lang = "en" }: { too
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
       <JsonLd data={faqSchema.mainEntity.length > 0 ? [webAppSchema, faqSchema] : [webAppSchema]} />
       <ToolTracker toolName={tool.slug} category={tool.category} />
+      <PopunderAd toolKey={`${tool.category}/${tool.slug}`} />
 
       <Breadcrumbs
         items={[
