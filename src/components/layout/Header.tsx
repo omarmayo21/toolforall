@@ -66,6 +66,7 @@ export default function Header() {
               return (
                 <Link 
                   key={c.key} 
+                  prefetch={false}
                   href={href(`/${c.key}`)} 
                   onClick={() => setOpen(false)} 
                   className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
