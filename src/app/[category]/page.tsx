@@ -77,7 +77,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               <ul className="mt-3 flex flex-wrap gap-2">
                 {list.map((t) => (
                   <li key={t.slug}>
-                    <Link href={`/${category.key}/${t.slug}`} className="block rounded-lg border border-border-default bg-surface-default px-3 py-1.5 text-sm text-text-secondary hover:border-primary-400 hover:text-primary-600">
+                    <Link href={`/${category.key}/${t.slug}`} prefetch={false} className="block rounded-lg border border-border-default bg-surface-default px-3 py-1.5 text-sm text-text-secondary hover:border-primary-400 hover:text-primary-600">
                       {t.slug.replace(/-to-/, " to ").replace(/-/g, " ")}
                     </Link>
                   </li>
@@ -88,10 +88,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </div>
       ) : null}
       <div className={category.key === "unit-converters" ? "hidden" : "mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
-        {(category.key === "unit-converters" ? [] : tools).map((tool) => (
+        {(category.key === "unit-converters" ? [] : tools).map((tool, i) => (
           <Link
             key={tool.slug}
             href={`/${category.key}/${tool.slug}`}
+            prefetch={i < 6}
             className="group rounded-2xl border border-border-default bg-surface-default p-5 transition hover:-translate-y-0.5 hover:border-primary-400 hover:shadow-md"
           >
             <h2 className="font-semibold text-text-primary group-hover:text-primary-600 dark:group-hover:text-primary-400">
@@ -111,6 +112,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <Link
               key={c.key}
               href={`/${c.key}`}
+              prefetch={false}
               className="group flex items-center gap-4 rounded-xl border border-border-default bg-surface-default p-4 transition hover:-translate-y-0.5 hover:border-primary-400 hover:shadow-md dark:bg-surface-900"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-surface-100 text-text-secondary transition-colors group-hover:bg-primary-50 group-hover:text-primary-600 dark:bg-surface-800 dark:group-hover:bg-primary-500/10 dark:group-hover:text-primary-400">

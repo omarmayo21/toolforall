@@ -70,6 +70,10 @@ export default function HomePage() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         {CATEGORIES.map((category) => {
           const tools = getToolsByCategory(category.key);
+          // Only the first section's cards (the six nearest the top of the page) prefetch.
+          // Everything below the fold opts out: prefetching every card fired ~86 extra
+          // requests for one scroll of this page.
+          const prefetchCards = category.key === CATEGORIES[0].key;
           return (
             <section key={category.key} className="mb-14">
               <div className="mb-5 flex items-center justify-between">
@@ -80,7 +84,7 @@ export default function HomePage() {
                     <p className="text-sm text-slate-600 dark:text-slate-400">{category.description}</p>
                   </div>
                 </div>
-                <Link href={`/${category.key}`} className="hidden shrink-0 text-sm font-medium text-indigo-600 hover:underline sm:block dark:text-indigo-400">
+                <Link href={`/${category.key}`} prefetch={false} className="hidden shrink-0 text-sm font-medium text-indigo-600 hover:underline sm:block dark:text-indigo-400">
                   View all →
                 </Link>
               </div>
@@ -89,6 +93,7 @@ export default function HomePage() {
                   <Link
                     key={tool.slug}
                     href={`/${category.key}/${tool.slug}`}
+                    prefetch={prefetchCards}
                     className="rounded-xl border border-slate-200 bg-white p-4 text-sm transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                   >
                     <p className="font-semibold text-slate-800 dark:text-slate-100">{tool.title}</p>
@@ -97,7 +102,7 @@ export default function HomePage() {
                 ))}
               </div>
               {tools.length > 6 ? (
-                <Link href={`/${category.key}`} className="mt-4 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                <Link href={`/${category.key}`} prefetch={false} className="mt-4 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
                   + {tools.length - 6} more {category.title.toLowerCase()} →
                 </Link>
               ) : null}
