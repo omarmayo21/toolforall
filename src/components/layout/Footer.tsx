@@ -23,22 +23,22 @@ export default function Footer() {
             <div key={c.key}>
               <h3 className="mb-3 text-sm font-semibold text-text-primary">{catTitle(c)}</h3>
               <ul className="space-y-1 text-sm text-text-secondary">
-                <li><Link href={href(`/${c.key}`)} className="inline-block py-1.5 hover:text-primary-600 dark:hover:text-primary-400">{t("viewAll")}</Link></li>
+                <li><Link prefetch={false} href={href(`/${c.key}`)} className="inline-block py-1.5 hover:text-primary-600 dark:hover:text-primary-400">{t("viewAll")}</Link></li>
               </ul>
             </div>
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-x-4 gap-y-2 border-t border-border-default pt-6 text-xs text-text-secondary">
           {CATEGORIES.map((c) => (
-            <Link key={c.key} href={href(`/${c.key}`)} className="py-1.5 hover:text-primary-600 dark:hover:text-primary-400">
+            <Link key={c.key} prefetch={false} href={href(`/${c.key}`)} className="py-1.5 hover:text-primary-600 dark:hover:text-primary-400">
               {catTitle(c)}
             </Link>
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-secondary">
-          <Link href="/about" className="py-1.5 hover:text-primary-600">About</Link>
-          <Link href="/privacy" className="py-1.5 hover:text-primary-600">Privacy Policy</Link>
-          <Link href="/terms" className="py-1.5 hover:text-primary-600">Terms</Link>
+          <Link prefetch={false} href="/about" className="py-1.5 hover:text-primary-600">About</Link>
+          <Link prefetch={false} href="/privacy" className="py-1.5 hover:text-primary-600">Privacy Policy</Link>
+          <Link prefetch={false} href="/terms" className="py-1.5 hover:text-primary-600">Terms</Link>
         </div>
         <p className="mt-2 text-xs text-text-secondary">
           © {new Date().getFullYear()} ToolForAll. {t("footerRights")} {t("footerTag")}
