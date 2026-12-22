@@ -40,7 +40,7 @@ export function LocalizedHome({ lang }: { lang: L }) {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((c) => { const [title, desc] = catText(lang, c.key); return (
-            <Link key={c.key} href={lp(lang, `/${c.key}`)} className="rounded-xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+            <Link key={c.key} href={lp(lang, `/${c.key}`)} prefetch={false} className="rounded-xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
               <span className="text-2xl">{c.icon}</span>
               <h2 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">{title}</h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{desc}</p>
@@ -56,8 +56,8 @@ function TranslatedList({ lang, category }: { lang: L; category?: CategoryKey })
   if (!list.length) return null;
   return (
     <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {list.map((t) => (
-        <Link key={t.slug} href={lp(lang, `/${t.category}/${t.slug}`)} className="rounded-xl border border-slate-200 bg-white p-4 text-sm transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+      {list.map((t, i) => (
+        <Link key={t.slug} href={lp(lang, `/${t.category}/${t.slug}`)} prefetch={i < 6} className="rounded-xl border border-slate-200 bg-white p-4 text-sm transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
           <p className="font-semibold text-slate-800 dark:text-slate-100">{t.title}</p>
           <p className="mt-1 text-slate-600 dark:text-slate-400">{t.shortDescription}</p>
         </Link>
@@ -88,7 +88,7 @@ export function LocalizedCategory({ lang, category }: { lang: L; category: strin
       <h2 className="mt-12 text-xl font-bold text-text-primary">{u.moreEnglish}</h2>
       <p className="mt-1 text-sm text-text-muted">{u.moreEnglishNote}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {rest.map((t) => <Link key={t.slug} href={`/${t.category}/${t.slug}`} className="rounded-xl border border-slate-200 bg-white p-4 text-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-900"><p className="font-semibold text-slate-800 dark:text-slate-100">{t.title}</p></Link>)}
+        {rest.map((t) => <Link key={t.slug} href={`/${t.category}/${t.slug}`} prefetch={false} className="rounded-xl border border-slate-200 bg-white p-4 text-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-900"><p className="font-semibold text-slate-800 dark:text-slate-100">{t.title}</p></Link>)}
       </div>
     </div>
   );

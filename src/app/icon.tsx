@@ -1,6 +1,9 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
+// Node runtime, not edge: @opennextjs/cloudflare (and any single-worker Next host)
+// cannot bundle an edge function alongside the rest of the app. The icon is still
+// generated the same way and served from the same /icon URL.
+export const runtime = "nodejs";
 export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 
