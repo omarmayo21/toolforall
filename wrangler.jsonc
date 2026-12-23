@@ -16,15 +16,11 @@
     // instead of a Worker render. Measured before this change: a 404 cost 23-372 ms of
     // CPU and was never edge-cached, because Next sends 404s with cache-control: private.
     "not_found_handling": "404-page",
-    // Only these paths still enter the Worker.
-    "run_worker_first": [
-      "/api/*",
-      "/sitemap.xml",
-      "/robots.txt",
-      "/icon",
-      "/opengraph-image",
-      "/twitter-image"
-    ]
+    // Only the API routes still enter the Worker. sitemap, robots and the image routes
+    // are prerendered at build time and copied out as assets by
+    // scripts/emit-static-html.mjs, so a crawler asking for /sitemap.xml does not pay for
+    // a cold Worker start either.
+    "run_worker_first": ["/api/*"]
   },
   "services": [
     {

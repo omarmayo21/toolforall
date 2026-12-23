@@ -12,9 +12,14 @@
  * invoked for it (see the `assets` block in wrangler.jsonc). Unmatched paths get
  * 404.html, which is the prerendered not-found page, instead of a Worker render.
  *
+ * The same applies to the routes Next already renders at build time into `<name>.body`:
+ * sitemap, robots and the image routes. They are copied out as real assets too, so a
+ * crawler asking for /sitemap.xml or a chat app unfurling a link does not pay for a
+ * cold Worker start. Only /api/* still enters the Worker.
+ *
  * Runs after `opennextjs-cloudflare build`; see the cf:* scripts in package.json.
  */
-import { copyFile, mkdir, readdir, stat } from "node:fs/promises";
+import { copyFile, mkdir, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
@@ -25,6 +30,17 @@ if (!(await stat(from).catch(() => null))) {
   console.error(`emit-static-html: no Next build output at ${from} - run the build first.`);
   process.exit(1);
 }
+
+// Build-time routes whose body Next writes next to the route, and the asset name each
+// one is served as. The three image routes have no file extension, so the browser needs
+// to be told the type: see the _headers file written below.
+const STATIC_ROUTES = [
+  { body: "sitemap.xml.body", asset: "sitemap.xml" },
+  { body: "robots.txt.body", asset: "robots.txt" },
+  { body: "icon.body", asset: "icon", contentType: "image/png" },
+  { body: "opengraph-image.body", asset: "opengraph-image", contentType: "image/png" },
+  { body: "twitter-image.body", asset: "twitter-image", contentType: "image/png" },
+];
 
 /** Every .html under dir, as paths relative to dir. */
 async function htmlFiles(dir, prefix = "") {
@@ -62,4 +78,19 @@ if (!notFound) {
   process.exit(1);
 }
 
-console.log(`emit-static-html: ${pages} pages and 404.html written to ${path.relative(root, to)}`);
+const headerRules = [];
+for (const route of STATIC_ROUTES) {
+  const source = path.join(from, route.body);
+  if (!(await stat(source).catch(() => null))) {
+    console.error(`emit-static-html: the build produced no ${route.body}. If that route stopped being prerendered it must go back into run_worker_first in wrangler.jsonc.`);
+    process.exit(1);
+  }
+  await copyFile(source, path.join(to, route.asset));
+  if (route.contentType) headerRules.push(`/${route.asset}\n  Content-Type: ${route.contentType}\n`);
+}
+
+if (headerRules.length) {
+  await writeFile(path.join(to, "_headers"), headerRules.join("\n"));
+}
+
+console.log(`emit-static-html: ${pages} pages, 404.html and ${STATIC_ROUTES.length} prerendered routes written to ${path.relative(root, to)}`);
