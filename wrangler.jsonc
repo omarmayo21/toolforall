@@ -6,7 +6,25 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Every prerendered page is copied to its route path inside this directory by
+    // scripts/emit-static-html.mjs, so the asset handler answers a page view itself and
+    // the Worker is never invoked for it. Static asset requests are not billed CPU, which
+    // is the only way a Next render stays under the free plan's 10 ms per request.
+    "html_handling": "auto-trailing-slash",
+    // Unmatched paths (bot probes, mistyped links) get the prerendered not-found page
+    // instead of a Worker render. Measured before this change: a 404 cost 23-372 ms of
+    // CPU and was never edge-cached, because Next sends 404s with cache-control: private.
+    "not_found_handling": "404-page",
+    // Only these paths still enter the Worker.
+    "run_worker_first": [
+      "/api/*",
+      "/sitemap.xml",
+      "/robots.txt",
+      "/icon",
+      "/opengraph-image",
+      "/twitter-image"
+    ]
   },
   "services": [
     {
