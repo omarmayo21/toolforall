@@ -8,8 +8,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "cf:build": "opennextjs-cloudflare build && node scripts/emit-static-html.mjs",
-    "cf:preview": "opennextjs-cloudflare build && node scripts/emit-static-html.mjs && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && node scripts/emit-static-html.mjs && opennextjs-cloudflare deploy",
+    "cf:preview": "opennextjs-cloudflare build && node scripts/emit-static-html.mjs && wrangler dev",
+    "cf:deploy": "opennextjs-cloudflare build && node scripts/emit-static-html.mjs && wrangler deploy",
     "api:deploy": "wrangler deploy --config api-worker/wrangler.jsonc"
   },
   "dependencies": {
