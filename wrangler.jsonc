@@ -16,11 +16,11 @@
     // instead of a Worker render. Measured before this change: a 404 cost 23-372 ms of
     // CPU and was never edge-cached, because Next sends 404s with cache-control: private.
     "not_found_handling": "404-page",
-    // Only the API routes still enter the Worker. sitemap, robots and the image routes
-    // are prerendered at build time and copied out as assets by
-    // scripts/emit-static-html.mjs, so a crawler asking for /sitemap.xml does not pay for
-    // a cold Worker start either.
-    "run_worker_first": ["/api/*"]
+    // Nothing is routed to this Worker any more. Pages, the 404 page, sitemap, robots and
+    // the image routes are all served from these assets, and /api/* goes to the separate
+    // toolforall-api Worker through a zone route (api-worker/wrangler.jsonc), because a
+    // cold call into this Next bundle cost 200-600 ms of CPU against the free plan's
+    // 10 ms per request. The Worker stays as the build target and a fallback.
   },
   "services": [
     {

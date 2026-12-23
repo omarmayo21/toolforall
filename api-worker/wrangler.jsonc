@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "toolforall-api",
+  "main": "index.js",
+  "compatibility_date": "2026-12-22",
+  // The main Worker is a whole Next server, so a cold /api call there cost 200-600 ms of
+  // CPU (measured: 410 ms for /api/currency) against the free plan's 10 ms. These two
+  // endpoints do not need Next, so a zone route hands /api/* to this script instead and
+  // the request never boots Next. Deploy this one BEFORE the main Worker, so /api/* never
+  // goes missing.
+  "routes": [
+    { "pattern": "toolsforall.cloud/api/*", "zone_name": "toolsforall.cloud" },
+    { "pattern": "www.toolsforall.cloud/api/*", "zone_name": "toolsforall.cloud" }
+  ],
+  "observability": { "enabled": true }
+}
